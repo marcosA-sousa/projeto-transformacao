@@ -610,7 +610,7 @@ export function AuditView({
                 className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-on-primary-container transition-colors duration-150 text-[13px] font-semibold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <Wrench className="w-4 h-4" aria-hidden="true" />
-                <span>Simular Ajuste no Construtor</span>
+                <span>Abrir no Simulador de Escalas</span>
               </button>
             </footer>
           </aside>

@@ -126,7 +126,7 @@ export function BuilderView({
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-col gap-1">
           <h1 className="font-headline text-[22px] leading-7 font-bold tracking-tight text-on-surface text-balance">
-            Construtor de Horários &amp; Casamentos
+            Simulador de Escalas e Encaixes
           </h1>
           <p className="text-sm text-on-surface-variant text-pretty">
             Simule quadros de horários compatíveis com a transição do fim da 6x1 e encaixe viagens suplementares para reduzir ociosidade e KM morta.

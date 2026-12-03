@@ -46,7 +46,7 @@ export function Sidebar({
       icon: ClipboardCheck,
       badge: errorCount,
     },
-    { id: 'construtor-horarios', label: 'Construtor & Casamentos', icon: Clock },
+    { id: 'construtor-horarios', label: 'Simulador de Escalas', icon: Clock },
     { id: 'regras-parametros', label: 'Regras & Parâmetros', icon: SlidersHorizontal },
   ];
 
