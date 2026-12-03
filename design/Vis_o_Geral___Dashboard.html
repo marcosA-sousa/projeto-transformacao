@@ -1,0 +1,759 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visão Geral — EscalaTransp Analytics</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b96621c8aeffe0ea===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF6FF',
+        'on-primary-container': '#1E3A8A',
+        'secondary': '#0F172A',
+        'on-secondary': '#FFFFFF',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#0F172A',
+        'surface-container-low': '#F1F5F9',
+        'on-surface-variant': '#475569',
+        'muted': '#64748B',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#991B1B',
+        'warning': '#D97706',
+        'on-warning': '#2F1500',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-container': '#F0FDF4',
+        'on-success-container': '#166534',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div id="app-shell" class="min-h-screen flex bg-surface">
+
+    <!-- Sidebar Fixa e Recolhível -->
+    <aside id="sidebar" class="w-64 shrink-0 min-h-screen bg-secondary text-on-secondary flex flex-col justify-between border-r border-outline transition-all duration-state-change ease-state-change">
+      <div>
+        <!-- Brand Header -->
+        <div class="h-16 px-gutter-lg flex items-center justify-between border-b border-on-surface-variant/30">
+          <div class="flex items-center gap-gutter-sm overflow-hidden">
+            <div class="w-8 h-8 rounded bg-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-on-primary text-headline-md" aria-hidden="true">directions_bus</span>
+            </div>
+            <div class="sidebar-label flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-secondary leading-tight">EscalaTransp</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline-strong">Analytics B2B</span>
+            </div>
+          </div>
+          <button id="toggle-sidebar-btn" type="button" aria-label="Recolher menu lateral" class="w-7 h-7 rounded flex items-center justify-center text-outline-strong hover:text-on-secondary hover:bg-on-surface-variant/30 transition-colors duration-state-change">
+            <span id="toggle-sidebar-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">chevron_left</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Navegação Principal" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="sidebar-label px-gutter-md py-gutter-xs font-label text-label-sm text-outline-strong uppercase">Operação &amp; Auditoria</span>
+
+          <a href="#visao-geral" aria-current="page" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded bg-primary text-on-primary transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-headline-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg truncate">Visão Geral</span>
+            </div>
+          </a>
+
+          <a href="#auditoria-quadros" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-outline-strong hover:text-on-secondary hover:bg-on-surface-variant/30 transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">fact_check</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg truncate">Auditoria de Quadros</span>
+            </div>
+            <!-- COMPONENT: badge-numeric -->
+            <span id="sidebar-error-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="sidebar-label inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full bg-error text-on-error tabular-nums shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">14</span>
+            </span>
+          </a>
+
+          <a href="#construtor-horarios" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-outline-strong hover:text-on-secondary hover:bg-on-surface-variant/30 transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">schedule</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg truncate">Construtor &amp; Casamentos</span>
+            </div>
+          </a>
+
+          <a href="#regras-parametros" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-outline-strong hover:text-on-secondary hover:bg-on-surface-variant/30 transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg truncate">Regras &amp; Parâmetros</span>
+            </div>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Context Info Box -->
+      <div class="sidebar-label p-gutter-lg border-t border-on-surface-variant/30 flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline-strong uppercase">Base Importada</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-secondary">Viação Metropolitana Sul</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-outline-strong tabular-nums">12 linhas • 148 motoristas</span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col min-h-screen">
+
+      <!-- Top Header -->
+      <header class="h-16 bg-surface-container border-b border-outline px-page-margin flex items-center justify-between gap-gutter-lg sticky top-0 z-20">
+        <!-- Left: Scenario Switcher -->
+        <div class="flex items-center gap-gutter-lg">
+          <div class="flex items-center gap-gutter-xs bg-surface-container-low p-gutter-xs rounded border border-outline" role="group" aria-label="Seletor de cenário de jornada">
+            <button id="btn-scenario-6x1" type="button" data-scenario="6x1" class="px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Cenário Atual 6x1</span>
+            </button>
+            <button id="btn-scenario-5x2" type="button" data-scenario="5x2" class="px-gutter-md py-gutter-xs rounded-sm bg-surface-container text-primary border border-outline transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Simulação 5x2</span>
+            </button>
+          </div>
+
+          <!-- Bus Line Selector -->
+          <!-- COMPONENT: select-native -->
+          <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="inline-flex items-center gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hidden md:inline">Linha:</span>
+            <select id="line-filter-select" class="rounded bg-surface-container border border-outline text-on-surface font-body text-body-sm py-gutter-xs pl-gutter-md pr-gutter-xl focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="all">Todas as Linhas (12)</option>
+              <option value="102">Linha 102 — Terminal Central / Norte</option>
+              <option value="208">Linha 208 — Expresso Industrial</option>
+              <option value="315">Linha 315 — Circular Leste</option>
+              <option value="401">Linha 401 — Rodoviário Sul</option>
+              <option value="510">Linha 510 — Integração Oeste</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Right: Primary Action -->
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Nova Análise</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Content -->
+      <main class="flex-1 p-page-margin pb-16">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+
+          <!-- Page Title & KPI Category Control -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">Visão Geral da Operação</h1>
+              <p id="scenario-subtitle" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Comparativo de conformidade CLT, KM morta e rentabilidade por quilômetro na transição para jornada 5x2.
+              </p>
+            </div>
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-container text-on-surface border border-outline hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change whitespace-nowrap">
+              <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Editar Categorias KPI</span>
+            </button>
+          </div>
+
+          <!-- Row 1: 4 Standard Transport KPI Cards (12-column grid) -->
+          <section aria-label="Indicadores Principais do Setor" class="grid grid-cols-12 gap-gutter-lg items-stretch">
+
+            <!-- KPI 1: Interjornadas Irregulares -->
+            <!-- COMPONENT: card-outlined -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="col-span-12 sm:col-span-6 xl:col-span-3 h-full bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant truncate">Interjornadas Irregulares</span>
+                  <h2 id="kpi-interjornada-val" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">14 alertas</h2>
+                </div>
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-error-container text-on-error-container shrink-0">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">gpp_maybe</span>
+                </span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline">
+                <span id="kpi-interjornada-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">&lt; 11h descanso CLT (4 linhas)</span>
+                <span id="kpi-interjornada-delta" data-design-text-token="label-md" class="font-label text-label-md text-error tabular-nums">+11 alertas vs 6x1</span>
+              </div>
+            </article>
+
+            <!-- KPI 2: KM Morta (Ociosa) -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="col-span-12 sm:col-span-6 xl:col-span-3 h-full bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant truncate">KM Morta (Ociosa)</span>
+                  <h2 id="kpi-kmmorta-val" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">1.842 km</h2>
+                </div>
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-warning-container text-on-warning-container shrink-0">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">route</span>
+                </span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline">
+                <span id="kpi-kmmorta-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Rodagem sem passageiros/mês</span>
+                <span id="kpi-kmmorta-pct" data-design-text-token="label-md" class="font-label text-label-md text-on-warning-container tabular-nums">14,2% da frota total</span>
+              </div>
+            </article>
+
+            <!-- KPI 3: Custo por KM vs. Receita por KM -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="col-span-12 sm:col-span-6 xl:col-span-3 h-full bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant truncate">Receita vs. Custo / KM</span>
+                  <h2 id="kpi-margem-val" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">R$ 7,94 / 6,58</h2>
+                </div>
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary-container text-on-primary-container shrink-0">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">payments</span>
+                </span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Margem operacional líquida</span>
+                <span id="kpi-margem-delta" data-design-text-token="label-md" class="font-label text-label-md text-on-success-container tabular-nums">+R$ 1,36/km (17,1%)</span>
+              </div>
+            </article>
+
+            <!-- KPI 4: Viagens Suplementares (Casamentos) -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="col-span-12 sm:col-span-6 xl:col-span-3 h-full bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant truncate">Viagens Suplementares</span>
+                  <h2 id="kpi-casamentos-val" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">18 encaixes</h2>
+                </div>
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-success-container text-on-success-container shrink-0">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">join_inner</span>
+                </span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Casamentos sugeridos no quadro</span>
+                <span id="kpi-casamentos-econ" data-design-text-token="label-md" class="font-label text-label-md text-on-success-container tabular-nums">Economia de R$ 11.420/mês</span>
+              </div>
+            </article>
+
+          </section>
+
+          <!-- Row 2: Main Comparative Chart (12-column grid) -->
+          <section aria-label="Gráfico Comparativo de Linhas" class="grid grid-cols-12 gap-gutter-xl">
+            <article class="col-span-12 bg-surface-container border border-outline rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+              <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Comparativo por Linha: Receita vs. Custo por KM e Evolução da KM Morta</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Análise financeira direta (R$/km) cruzada com o percentual de quilometragem ociosa entre terminais.</p>
+                </div>
+
+                <!-- Legend -->
+                <div class="flex flex-wrap items-center gap-gutter-lg">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="w-3 h-3 rounded-sm bg-primary inline-block" aria-hidden="true"></span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Receita / KM (R$)</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="w-3 h-3 rounded-sm bg-secondary inline-block" aria-hidden="true"></span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Custo / KM (R$)</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="w-3 h-0.5 bg-warning inline-block" aria-hidden="true"></span>
+                    <span class="w-2 h-2 rounded-full bg-warning inline-block" aria-hidden="true"></span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">KM Morta (%)</span>
+                  </div>
+                </div>
+              </header>
+
+              <!-- Crisp Dual-Metric SVG Chart -->
+              <div class="w-full overflow-x-auto">
+                <svg viewBox="0 0 960 280" class="w-full h-auto min-w-[680px]" role="img" aria-label="Gráfico comparando Receita por KM, Custo por KM e Evolução da KM Morta entre as 5 principais linhas">
+                  <!-- Horizontal Gridlines (R$ 0 to R$ 10/km) -->
+                  <g stroke="#E2E8F0" stroke-width="1">
+                    <line x1="64" y1="220" x2="896" y2="220"></line>
+                    <line x1="64" y1="175" x2="896" y2="175" stroke-dasharray="4 4"></line>
+                    <line x1="64" y1="130" x2="896" y2="130" stroke-dasharray="4 4"></line>
+                    <line x1="64" y1="85" x2="896" y2="85" stroke-dasharray="4 4"></line>
+                    <line x1="64" y1="40" x2="896" y2="40" stroke-dasharray="4 4"></line>
+                  </g>
+
+                  <!-- Left Y-Axis Labels (R$/km) -->
+                  <g fill="#64748B" font-family="Inter, sans-serif" font-size="11" text-anchor="end">
+                    <text x="54" y="224">R$ 0,00</text>
+                    <text x="54" y="179">R$ 2,50</text>
+                    <text x="54" y="134">R$ 5,00</text>
+                    <text x="54" y="89">R$ 7,50</text>
+                    <text x="54" y="44">R$ 10,00</text>
+                  </g>
+
+                  <!-- Right Y-Axis Labels (KM Morta %) -->
+                  <g fill="#92400E" font-family="Inter, sans-serif" font-size="11" text-anchor="start">
+                    <text x="906" y="224">0%</text>
+                    <text x="906" y="179">8%</text>
+                    <text x="906" y="134">16%</text>
+                    <text x="906" y="89">24%</text>
+                    <text x="906" y="44">32%</text>
+                  </g>
+
+                  <!-- Bars Group 1: Linha 102 -->
+                  <g>
+                    <rect x="108" y="69" width="32" height="151" rx="4" fill="#1D4ED8"></rect>
+                    <rect x="146" y="110" width="32" height="110" rx="4" fill="#0F172A"></rect>
+                    <text x="124" y="62" fill="#1D4ED8" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle">8,40</text>
+                    <text x="162" y="103" fill="#0F172A" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle">6,10</text>
+                    <text x="143" y="242" fill="#0F172A" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Linha 102</text>
+                    <text x="143" y="257" fill="#64748B" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">Term. Central / Norte</text>
+                  </g>
+
+                  <!-- Bars Group 2: Linha 208 -->
+                  <g>
+                    <rect x="274" y="90" width="32" height="130" rx="4" fill="#1D4ED8"></rect>
+                    <rect x="312" y="82" width="32" height="138" rx="4" fill="#0F172A"></rect>
+                    <text x="290" y="83" fill="#1D4ED8" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle">7,20</text>
+                    <text x="328" y="75" fill="#0F172A" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle">7,65</text>
+                    <text x="309" y="242" fill="#0F172A" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Linha 208</text>
+                    <text x="309" y="257" fill="#64748B" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">Expresso Industrial</text>
+                  </g>
+
+                  <!-- Bars Group 3: Linha 315 -->
+                  <g>
+                    <rect x="440" y="79" width="32" height="141" rx="4" fill="#1D4ED8"></rect>
+                    <rect x="478" y="104" width="32" height="116" rx="4" fill="#0F172A"></rect>
+                    <text x="456" y="72" fill="#1D4ED8" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle">7,85</text>
+                    <text x="494" y="97" fill="#0F172A" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle">6,45</text>
+                    <text x="475" y="242" fill="#0F172A" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Linha 315</text>
+                    <text x="475" y="257" fill="#64748B" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">Circular Leste</text>
+                  </g>
+
+                  <!-- Bars Group 4: Linha 401 -->
+                  <g>
+                    <rect x="606" y="59" width="32" height="161" rx="4" fill="#1D4ED8"></rect>
+                    <rect x="644" y="96" width="32" height="124" rx="4" fill="#0F172A"></rect>
+                    <text x="622" y="52" fill="#1D4ED8" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle">8,95</text>
+                    <text x="660" y="89" fill="#0F172A" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle">6,90</text>
+                    <text x="641" y="242" fill="#0F172A" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Linha 401</text>
+                    <text x="641" y="257" fill="#64748B" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">Rodoviário Sul</text>
+                  </g>
+
+                  <!-- Bars Group 5: Linha 510 -->
+                  <g>
+                    <rect x="772" y="89" width="32" height="131" rx="4" fill="#1D4ED8"></rect>
+                    <rect x="810" y="116" width="32" height="104" rx="4" fill="#0F172A"></rect>
+                    <text x="788" y="82" fill="#1D4ED8" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle">7,30</text>
+                    <text x="826" y="109" fill="#0F172A" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle">5,80</text>
+                    <text x="807" y="242" fill="#0F172A" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Linha 510</text>
+                    <text x="807" y="257" fill="#64748B" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">Integração Oeste</text>
+                  </g>
+
+                  <!-- KM Morta % Line Overlay -->
+                  <polyline fill="none" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="143,168 309,94 475,142 641,158 807,138"></polyline>
+                  <g fill="#FFFFFF" stroke="#D97706" stroke-width="2.5">
+                    <circle cx="143" cy="168" r="5"></circle>
+                    <circle cx="309" cy="94" r="5"></circle>
+                    <circle cx="475" cy="142" r="5"></circle>
+                    <circle cx="641" cy="158" r="5"></circle>
+                    <circle cx="807" cy="138" r="5"></circle>
+                  </g>
+                  <g fill="#92400E" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+                    <text x="143" y="157">9,2%</text>
+                    <text x="309" y="83">22,4%</text>
+                    <text x="475" y="131">13,8%</text>
+                    <text x="641" y="147">11,0%</text>
+                    <text x="807" y="127">14,6%</text>
+                  </g>
+                </svg>
+              </div>
+            </article>
+          </section>
+
+          <!-- Row 3: Summary Table of Lines -->
+          <section aria-label="Tabela Resumo de Linhas" class="grid grid-cols-12 gap-gutter-xl">
+            <div class="col-span-12 flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+                <div>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Resumo de Auditoria por Linha</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Status consolidado de interjornada CLT, KM morta e margem por quilômetro.</p>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">Exibindo 5 de 12 linhas principais</span>
+                </div>
+              </div>
+
+              <!-- COMPONENT: table-interactive -->
+              <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-surface-container border border-outline rounded-lg overflow-hidden">
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse">
+                    <thead class="bg-surface-container-low border-b border-outline">
+                      <tr>
+                        <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface-variant uppercase whitespace-nowrap">
+                          <span data-design-text-token="label-md">Linha / Operação</span>
+                        </th>
+                        <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface-variant uppercase text-right whitespace-nowrap">
+                          <span data-design-text-token="label-md">Interjornada</span>
+                        </th>
+                        <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface-variant uppercase text-right whitespace-nowrap">
+                          <span data-design-text-token="label-md">KM Morta</span>
+                        </th>
+                        <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface-variant uppercase text-right whitespace-nowrap">
+                          <span data-design-text-token="label-md">Custo/KM</span>
+                        </th>
+                        <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface-variant uppercase text-right whitespace-nowrap">
+                          <span data-design-text-token="label-md">Receita/KM</span>
+                        </th>
+                        <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface-variant uppercase whitespace-nowrap">
+                          <span data-design-text-token="label-md">Status</span>
+                        </th>
+                        <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface-variant uppercase text-right whitespace-nowrap">
+                          <span data-design-text-token="label-md">Detalhes</span>
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody id="lines-table-body" class="divide-y divide-outline">
+                      <!-- Row 1: Linha 102 - Conforme -->
+                      <tr data-line="102" class="hover:bg-surface transition-colors duration-state-change">
+                        <td class="px-gutter-md py-gutter-md">
+                          <div class="flex flex-col">
+                            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Linha 102 — Terminal Central / Norte</span>
+                            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">18 veículos • 36 motoristas</span>
+                          </div>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">0 alertas</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">312 km (9,2%)</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">R$ 6,10</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-success-container tabular-nums">R$ 8,40</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                          <!-- COMPONENT: badge-success -->
+                          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                            <span data-design-text-token="label-md" class="font-label text-label-md">Conforme</span>
+                          </span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                          <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container text-primary border border-outline hover:bg-primary-container transition-colors duration-state-change">
+                            <span data-design-text-token="label-md" class="font-label text-label-md">Abrir Detalhes</span>
+                          </button>
+                        </td>
+                      </tr>
+
+                      <!-- Row 2: Linha 208 - Erro CLT -->
+                      <tr data-line="208" class="hover:bg-surface transition-colors duration-state-change">
+                        <td class="px-gutter-md py-gutter-md">
+                          <div class="flex flex-col">
+                            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Linha 208 — Expresso Industrial</span>
+                            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">22 veículos • 44 motoristas</span>
+                          </div>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                          <span data-design-text-token="label-lg" class="font-label text-label-lg text-error tabular-nums">7 alertas</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-warning-container tabular-nums">648 km (22,4%)</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                          <span data-design-text-token="body-md" class="font-body text-body-md text-error tabular-nums">R$ 7,65</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">R$ 7,20</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                          <!-- COMPONENT: badge-error -->
+                          <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container">
+                            <span class="w-1.5 h-1.5 rounded-full bg-error" aria-hidden="true"></span>
+                            <span data-design-text-token="label-md" class="font-label text-label-md">Erro CLT</span>
+                          </span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                          <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container text-primary border border-outline hover:bg-primary-container transition-colors duration-state-change">
+                            <span data-design-text-token="label-md" class="font-label text-label-md">Abrir Detalhes</span>
+                          </button>
+                        </td>
+                      </tr>
+
+                      <!-- Row 3: Linha 315 - Atenção -->
+                      <tr data-line="315" class="hover:bg-surface transition-colors duration-state-change">
+                        <td class="px-gutter-md py-gutter-md">
+                          <div class="flex flex-col">
+                            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Linha 315 — Circular Leste</span>
+                            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">14 veículos • 28 motoristas</span>
+                          </div>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">0 alertas</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-warning-container tabular-nums">386 km (13,8%)</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">R$ 6,45</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-success-container tabular-nums">R$ 7,85</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                          <!-- COMPONENT: badge-warning -->
+                          <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container">
+                            <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                            <span data-design-text-token="label-md" class="font-label text-label-md">Atenção</span>
+                          </span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                          <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container text-primary border border-outline hover:bg-primary-container transition-colors duration-state-change">
+                            <span data-design-text-token="label-md" class="font-label text-label-md">Abrir Detalhes</span>
+                          </button>
+                        </td>
+                      </tr>
+
+                      <!-- Row 4: Linha 401 - Erro CLT -->
+                      <tr data-line="401" class="hover:bg-surface transition-colors duration-state-change">
+                        <td class="px-gutter-md py-gutter-md">
+                          <div class="flex flex-col">
+                            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Linha 401 — Rodoviário Sul</span>
+                            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">12 veículos • 24 motoristas</span>
+                          </div>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                          <span data-design-text-token="label-lg" class="font-label text-label-lg text-error tabular-nums">5 alertas</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">264 km (11,0%)</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">R$ 6,90</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-success-container tabular-nums">R$ 8,95</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                          <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container">
+                            <span class="w-1.5 h-1.5 rounded-full bg-error" aria-hidden="true"></span>
+                            <span data-design-text-token="label-md" class="font-label text-label-md">Erro CLT</span>
+                          </span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                          <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container text-primary border border-outline hover:bg-primary-container transition-colors duration-state-change">
+                            <span data-design-text-token="label-md" class="font-label text-label-md">Abrir Detalhes</span>
+                          </button>
+                        </td>
+                      </tr>
+
+                      <!-- Row 5: Linha 510 - Conforme -->
+                      <tr data-line="510" class="hover:bg-surface transition-colors duration-state-change">
+                        <td class="px-gutter-md py-gutter-md">
+                          <div class="flex flex-col">
+                            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Linha 510 — Integração Oeste</span>
+                            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">8 veículos • 16 motoristas</span>
+                          </div>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">0 alertas</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">232 km (14,6%)</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">R$ 5,80</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-success-container tabular-nums">R$ 7,30</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                            <span data-design-text-token="label-md" class="font-label text-label-md">Conforme</span>
+                          </span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                          <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container text-primary border border-outline hover:bg-primary-container transition-colors duration-state-change">
+                            <span data-design-text-token="label-md" class="font-label text-label-md">Abrir Detalhes</span>
+                          </button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+
+      <!-- Mandatory Fixed Privacy Footer -->
+      <footer class="sticky bottom-0 z-10 bg-surface-container border-t border-outline px-page-margin py-gutter-sm flex items-center justify-center gap-gutter-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-body-sm text-muted" aria-hidden="true">lock</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Seus dados são apenas visíveis para você</span>
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('sidebar');
+      const toggleBtn = document.getElementById('toggle-sidebar-btn');
+      const toggleIcon = document.getElementById('toggle-sidebar-icon');
+      const labels = document.querySelectorAll('.sidebar-label');
+      let collapsed = false;
+
+      toggleBtn.addEventListener('click', function () {
+        collapsed = !collapsed;
+        if (collapsed) {
+          sidebar.classList.remove('w-64');
+          sidebar.classList.add('w-18');
+          toggleIcon.textContent = 'chevron_right';
+          labels.forEach(function (el) { el.classList.add('hidden'); });
+        } else {
+          sidebar.classList.remove('w-18');
+          sidebar.classList.add('w-64');
+          toggleIcon.textContent = 'chevron_left';
+          labels.forEach(function (el) { el.classList.remove('hidden'); });
+        }
+      });
+
+      const btn6x1 = document.getElementById('btn-scenario-6x1');
+      const btn5x2 = document.getElementById('btn-scenario-5x2');
+      const scenarioSubtitle = document.getElementById('scenario-subtitle');
+      const kpiInter = document.getElementById('kpi-interjornada-val');
+      const kpiInterDesc = document.getElementById('kpi-interjornada-desc');
+      const kpiInterDelta = document.getElementById('kpi-interjornada-delta');
+      const kpiKm = document.getElementById('kpi-kmmorta-val');
+      const kpiKmPct = document.getElementById('kpi-kmmorta-pct');
+      const kpiMargem = document.getElementById('kpi-margem-val');
+      const kpiMargemDelta = document.getElementById('kpi-margem-delta');
+      const kpiCas = document.getElementById('kpi-casamentos-val');
+      const kpiCasEcon = document.getElementById('kpi-casamentos-econ');
+      const badgeSidebar = document.getElementById('sidebar-error-badge');
+
+      function setScenario(mode) {
+        if (mode === '6x1') {
+          btn6x1.className = 'px-gutter-md py-gutter-xs rounded-sm bg-surface-container text-primary border border-outline transition-colors duration-state-change whitespace-nowrap';
+          btn5x2.className = 'px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap';
+          scenarioSubtitle.textContent = 'Auditoria operacional da escala vigente (jornada 6x1) com base nos quadros importados.';
+          kpiInter.textContent = '3 alertas';
+          kpiInterDesc.textContent = '< 11h descanso CLT (1 linha)';
+          kpiInterDelta.textContent = 'Base vigente';
+          kpiKm.textContent = '1.510 km';
+          kpiKmPct.textContent = '11,6% da frota total';
+          kpiMargem.textContent = 'R$ 7,94 / 6,12';
+          kpiMargemDelta.textContent = '+R$ 1,82/km (22,9%)';
+          kpiCas.textContent = '9 encaixes';
+          kpiCasEcon.textContent = 'Economia de R$ 5.840/mês';
+          badgeSidebar.querySelector('span').textContent = '3';
+        } else {
+          btn5x2.className = 'px-gutter-md py-gutter-xs rounded-sm bg-surface-container text-primary border border-outline transition-colors duration-state-change whitespace-nowrap';
+          btn6x1.className = 'px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap';
+          scenarioSubtitle.textContent = 'Comparativo de conformidade CLT, KM morta e rentabilidade por quilômetro na transição para jornada 5x2.';
+          kpiInter.textContent = '14 alertas';
+          kpiInterDesc.textContent = '< 11h descanso CLT (4 linhas)';
+          kpiInterDelta.textContent = '+11 alertas vs 6x1';
+          kpiKm.textContent = '1.842 km';
+          kpiKmPct.textContent = '14,2% da frota total';
+          kpiMargem.textContent = 'R$ 7,94 / 6,58';
+          kpiMargemDelta.textContent = '+R$ 1,36/km (17,1%)';
+          kpiCas.textContent = '18 encaixes';
+          kpiCasEcon.textContent = 'Economia de R$ 11.420/mês';
+          badgeSidebar.querySelector('span').textContent = '14';
+        }
+      }
+
+      btn6x1.addEventListener('click', function () { setScenario('6x1'); });
+      btn5x2.addEventListener('click', function () { setScenario('5x2'); });
+
+      const lineSelect = document.getElementById('line-filter-select');
+      const rows = document.querySelectorAll('#lines-table-body tr');
+      lineSelect.addEventListener('change', function () {
+        const val = lineSelect.value;
+        rows.forEach(function (row) {
+          if (val === 'all' || row.getAttribute('data-line') === val) {
+            row.classList.remove('hidden');
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

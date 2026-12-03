@@ -1,0 +1,8 @@
+{
+  "name": "EscalaTransp Analytics",
+  "description": "Plataforma B2B de auditoria de quadros de horários, conformidade CLT, controle de KM morta e simulação de casamentos para transporte coletivo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

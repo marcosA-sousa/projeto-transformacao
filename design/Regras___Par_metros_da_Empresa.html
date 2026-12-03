@@ -1,0 +1,520 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regras &amp; Parâmetros da Empresa — EscalaTransp Analytics</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b96621c8aeffe0ea===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF6FF',
+        'on-primary-container': '#1E3A8A',
+        'secondary': '#0F172A',
+        'on-secondary': '#FFFFFF',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#0F172A',
+        'surface-container-low': '#F1F5F9',
+        'on-surface-variant': '#475569',
+        'muted': '#64748B',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#991B1B',
+        'warning': '#D97706',
+        'on-warning': '#2F1500',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-container': '#F0FDF4',
+        'on-success-container': '#166534',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div id="app-shell" class="min-h-screen flex bg-surface">
+
+    <!-- Sidebar Fixa e Recolhível (Idêntica ao Shell) -->
+    <aside id="sidebar" class="w-64 shrink-0 min-h-screen bg-secondary text-on-secondary flex flex-col justify-between border-r border-outline transition-all duration-state-change ease-state-change">
+      <div>
+        <!-- Brand Header -->
+        <div class="h-16 px-gutter-lg flex items-center justify-between border-b border-on-surface-variant/30">
+          <div class="flex items-center gap-gutter-sm overflow-hidden">
+            <div class="w-8 h-8 rounded bg-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-on-primary text-headline-md" aria-hidden="true">directions_bus</span>
+            </div>
+            <div class="sidebar-label flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-secondary leading-tight">EscalaTransp</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline-strong">Analytics B2B</span>
+            </div>
+          </div>
+          <button id="toggle-sidebar-btn" type="button" aria-label="Recolher menu lateral" class="w-7 h-7 rounded flex items-center justify-center text-outline-strong hover:text-on-secondary hover:bg-on-surface-variant/30 transition-colors duration-state-change">
+            <span id="toggle-sidebar-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">chevron_left</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Navegação Principal" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="sidebar-label px-gutter-md py-gutter-xs font-label text-label-sm text-outline-strong uppercase">Operação &amp; Auditoria</span>
+
+          <a href="#visao-geral" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-outline-strong hover:text-on-secondary hover:bg-on-surface-variant/30 transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg truncate">Visão Geral</span>
+            </div>
+          </a>
+
+          <a href="#auditoria-quadros" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-outline-strong hover:text-on-secondary hover:bg-on-surface-variant/30 transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">fact_check</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg truncate">Auditoria de Quadros</span>
+            </div>
+            <!-- COMPONENT: badge-numeric -->
+            <span id="sidebar-error-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="sidebar-label inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full bg-error text-on-error tabular-nums shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">14</span>
+            </span>
+          </a>
+
+          <a href="#construtor-horarios" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-outline-strong hover:text-on-secondary hover:bg-on-surface-variant/30 transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">schedule</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg truncate">Construtor &amp; Casamentos</span>
+            </div>
+          </a>
+
+          <a href="#regras-parametros" aria-current="page" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded bg-primary text-on-primary transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-headline-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg truncate">Regras &amp; Parâmetros</span>
+            </div>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Context Info Box -->
+      <div class="sidebar-label p-gutter-lg border-t border-on-surface-variant/30 flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline-strong uppercase">Base Importada</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-secondary">Viação Metropolitana Sul</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-outline-strong tabular-nums">12 linhas • 148 motoristas</span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col min-h-screen">
+
+      <!-- Top Header (Idêntico ao Shell) -->
+      <header class="h-16 bg-surface-container border-b border-outline px-page-margin flex items-center justify-between gap-gutter-lg sticky top-0 z-20">
+        <!-- Left: Scenario Switcher -->
+        <div class="flex items-center gap-gutter-lg">
+          <div class="flex items-center gap-gutter-xs bg-surface-container-low p-gutter-xs rounded border border-outline" role="group" aria-label="Seletor de cenário de jornada">
+            <button id="btn-scenario-6x1" type="button" data-scenario="6x1" class="px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Cenário Atual 6x1</span>
+            </button>
+            <button id="btn-scenario-5x2" type="button" data-scenario="5x2" class="px-gutter-md py-gutter-xs rounded-sm bg-surface-container text-primary border border-outline transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Simulação 5x2</span>
+            </button>
+          </div>
+
+          <!-- Bus Line Selector -->
+          <!-- COMPONENT: select-native -->
+          <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="inline-flex items-center gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hidden md:inline">Linha:</span>
+            <select id="line-filter-select" class="rounded bg-surface-container border border-outline text-on-surface font-body text-body-sm py-gutter-xs pl-gutter-md pr-gutter-xl focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="all">Todas as Linhas (12)</option>
+              <option value="102">Linha 102 — Terminal Central / Norte</option>
+              <option value="208">Linha 208 — Expresso Industrial</option>
+              <option value="315">Linha 315 — Circular Leste</option>
+              <option value="401">Linha 401 — Rodoviário Sul</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Right: Primary Action -->
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Nova Análise</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Settings Content -->
+      <main class="flex-1 p-page-margin pb-16">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+
+          <!-- Page Title & Save Action -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">Regras &amp; Parâmetros da Empresa</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Ensine os custos reais por quilômetro, acordos coletivos e categorias de auditoria da sua operação para calibrar as simulações.
+              </p>
+            </div>
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change whitespace-nowrap">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">save</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Salvar Parâmetros</span>
+            </button>
+          </div>
+
+          <!-- Tabs Navigation -->
+          <div role="tablist" aria-label="Seções de Configuração" class="flex items-center gap-gutter-lg border-b border-outline">
+            <button type="button" role="tab" aria-selected="true" aria-controls="panel-custos" id="tab-custos" class="tab-btn pb-gutter-md border-b-2 border-primary text-primary transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Custos e Receitas</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="panel-regras" id="tab-regras" class="tab-btn pb-gutter-md border-b-2 border-transparent text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Regras de Escala e CLT</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="panel-categorias" id="tab-categorias" class="tab-btn pb-gutter-md border-b-2 border-transparent text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Categorias de Análise</span>
+            </button>
+          </div>
+
+          <!-- TAB PANEL 1: Custos e Receitas -->
+          <section id="panel-custos" role="tabpanel" aria-labelledby="tab-custos" class="tab-panel grid grid-cols-12 gap-gutter-xl items-start">
+
+            <!-- Left 8 cols: Cost & Revenue Inputs -->
+            <div class="col-span-12 xl:col-span-8 flex flex-col gap-gutter-lg">
+
+              <!-- Card 1: Custos Operacionais -->
+              <article class="bg-surface-container border border-outline rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+                <header class="pb-gutter-md border-b border-outline flex items-center justify-between gap-gutter-md">
+                  <div>
+                    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Custos Operacionais Diretos</h2>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Valores médios por quilômetro rodado utilizados no cálculo de KM morta e rentabilidade.</p>
+                  </div>
+                </header>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Custo de combustível / km (Diesel S10)</span>
+                    <div class="relative flex items-center">
+                      <span class="absolute left-gutter-md font-body text-body-sm text-muted">R$</span>
+                      <input type="text" value="2,84" class="w-full rounded bg-surface border border-outline text-on-surface font-body text-body-sm pl-9 pr-gutter-md py-gutter-sm tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                    </div>
+                  </label>
+
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Manutenção, peças e pneus / km</span>
+                    <div class="relative flex items-center">
+                      <span class="absolute left-gutter-md font-body text-body-sm text-muted">R$</span>
+                      <input type="text" value="1,18" class="w-full rounded bg-surface border border-outline text-on-surface font-body text-body-sm pl-9 pr-gutter-md py-gutter-sm tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                    </div>
+                  </label>
+
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Encargos trabalhistas e benefícios / km</span>
+                    <div class="relative flex items-center">
+                      <span class="absolute left-gutter-md font-body text-body-sm text-muted">R$</span>
+                      <input type="text" value="2,56" class="w-full rounded bg-surface border border-outline text-on-surface font-body text-body-sm pl-9 pr-gutter-md py-gutter-sm tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                    </div>
+                  </label>
+
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Percentual de encargos sobre folha (INSS/FGTS)</span>
+                    <div class="relative flex items-center">
+                      <input type="text" value="68,4" class="w-full rounded bg-surface border border-outline text-on-surface font-body text-body-sm pl-gutter-md pr-9 py-gutter-sm tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                      <span class="absolute right-gutter-md font-body text-body-sm text-muted">%</span>
+                    </div>
+                  </label>
+                </div>
+              </article>
+
+              <!-- Card 2: Receitas e Tarifas -->
+              <article class="bg-surface-container border border-outline rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+                <header class="pb-gutter-md border-b border-outline">
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Tarifas e Receita por Quilômetro</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Base tarifária para comparação direta entre quanto a linha gera e quanto custa operar.</p>
+                </header>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Valor da tarifa média / passagem</span>
+                    <div class="relative flex items-center">
+                      <span class="absolute left-gutter-md font-body text-body-sm text-muted">R$</span>
+                      <input type="text" value="5,10" class="w-full rounded bg-surface border border-outline text-on-surface font-body text-body-sm pl-9 pr-gutter-md py-gutter-sm tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                    </div>
+                  </label>
+
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Receita média operacional / km</span>
+                    <div class="relative flex items-center">
+                      <span class="absolute left-gutter-md font-body text-body-sm text-muted">R$</span>
+                      <input type="text" value="7,94" class="w-full rounded bg-surface border border-outline text-on-surface font-body text-body-sm pl-9 pr-gutter-md py-gutter-sm tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                    </div>
+                  </label>
+                </div>
+              </article>
+
+            </div>
+
+            <!-- Right 4 cols: Live Cost Summary -->
+            <aside class="col-span-12 xl:col-span-4 bg-surface-container border border-outline rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+              <header class="pb-gutter-md border-b border-outline">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted uppercase">Resumo Calibrado</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Equilíbrio Financeiro Base</h3>
+              </header>
+
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between py-gutter-xs border-b border-outline">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Custo Total / KM</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">R$ 6,58/km</span>
+                </div>
+                <div class="flex items-center justify-between py-gutter-xs border-b border-outline">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Receita Média / KM</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-success-container tabular-nums">R$ 7,94/km</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs py-gutter-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Margem Operacional</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-success-container tabular-nums">+R$ 1,36/km (17,1%)</span>
+                </div>
+              </div>
+
+              <div class="p-gutter-md rounded bg-primary-container text-on-primary-container flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Impacto na KM Morta</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-pretty">
+                  Cada 100 km ociosos eliminados por casamentos representam uma economia direta de R$ 658,00 na operação mensal.
+                </p>
+              </div>
+            </aside>
+
+          </section>
+
+          <!-- TAB PANEL 2: Regras de Escala e CLT -->
+          <section id="panel-regras" role="tabpanel" aria-labelledby="tab-regras" class="tab-panel hidden grid grid-cols-12 gap-gutter-xl">
+            <article class="col-span-12 lg:col-span-6 bg-surface-container border border-outline rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+              <header class="pb-gutter-md border-b border-outline">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Limites Legais e Acordo Coletivo (CLT)</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Parâmetros rígidos que geram alertas vermelhos na Auditoria de Quadros.</p>
+              </header>
+
+              <div class="flex flex-col gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Descanso mínimo entre jornadas (Interjornada CLT Art. 66)</span>
+                  <input type="text" value="11h00" class="rounded bg-surface border border-outline text-on-surface font-body text-body-sm px-gutter-md py-gutter-sm tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                </label>
+
+                <div class="grid grid-cols-2 gap-gutter-md">
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Intervalo mínimo (Intrajornada)</span>
+                    <input type="text" value="01h00" class="rounded bg-surface border border-outline text-on-surface font-body text-body-sm px-gutter-md py-gutter-sm tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Intervalo máximo permitido</span>
+                    <input type="text" value="02h00" class="rounded bg-surface border border-outline text-on-surface font-body text-body-sm px-gutter-md py-gutter-sm tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                  </label>
+                </div>
+              </div>
+            </article>
+
+            <article class="col-span-12 lg:col-span-6 bg-surface-container border border-outline rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+              <header class="pb-gutter-md border-b border-outline">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Critérios para Criação de Casamentos</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Regras usadas pelo Construtor para sugerir viagens suplementares válidas.</p>
+              </header>
+
+              <div class="flex flex-col gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Distância máxima de deslocamento ocioso até o ponto de encaixe</span>
+                  <input type="text" value="4,5 km" class="rounded bg-surface border border-outline text-on-surface font-body text-body-sm px-gutter-md py-gutter-sm tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Tempo máximo de espera no terminal antes do casamento</span>
+                  <input type="text" value="25 min" class="rounded bg-surface border border-outline text-on-surface font-body text-body-sm px-gutter-md py-gutter-sm tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                </label>
+              </div>
+            </article>
+          </section>
+
+          <!-- TAB PANEL 3: Categorias de Análise -->
+          <section id="panel-categorias" role="tabpanel" aria-labelledby="tab-categorias" class="tab-panel hidden flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Categorias de Auditoria e KPIs</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Ative, desative ou crie novas categorias que alimentam o Dashboard e os relatórios.</p>
+              </div>
+              <button type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-on-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Nova Categoria Personalizada</span>
+              </button>
+            </div>
+
+            <div class="bg-surface-container border border-outline rounded-lg divide-y divide-outline">
+              <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Interjornadas Irregulares (&lt; 11h CLT)</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Categoria padrão do setor • Dispara alerta vermelho na auditoria</span>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">Ativa</span>
+              </div>
+
+              <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">KM Morta (Ociosa)</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Categoria padrão do setor • Alerta âmbar acima de 15% por linha</span>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">Ativa</span>
+              </div>
+
+              <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Custo por KM vs. Receita por KM</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Categoria padrão financeira • Comparativo direto de margem operacional</span>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">Ativa</span>
+              </div>
+
+              <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Adicional Noturno (22h00 às 05h00)</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Categoria personalizada • Acréscimo de 20% na hora reduzida</span>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md">Opcional</span>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+
+      <!-- Mandatory Fixed Privacy Footer -->
+      <footer class="sticky bottom-0 z-10 bg-surface-container border-t border-outline px-page-margin py-gutter-sm flex items-center justify-center gap-gutter-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-body-sm text-muted" aria-hidden="true">lock</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Seus dados são apenas visíveis para você</span>
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('sidebar');
+      const toggleBtn = document.getElementById('toggle-sidebar-btn');
+      const toggleIcon = document.getElementById('toggle-sidebar-icon');
+      const labels = document.querySelectorAll('.sidebar-label');
+      let collapsed = false;
+
+      toggleBtn.addEventListener('click', function () {
+        collapsed = !collapsed;
+        if (collapsed) {
+          sidebar.classList.remove('w-64');
+          sidebar.classList.add('w-18');
+          toggleIcon.textContent = 'chevron_right';
+          labels.forEach(function (el) { el.classList.add('hidden'); });
+        } else {
+          sidebar.classList.remove('w-18');
+          sidebar.classList.add('w-64');
+          toggleIcon.textContent = 'chevron_left';
+          labels.forEach(function (el) { el.classList.remove('hidden'); });
+        }
+      });
+
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const targetId = btn.getAttribute('aria-controls');
+          tabBtns.forEach(function (b) {
+            b.setAttribute('aria-selected', 'false');
+            b.classList.remove('border-primary', 'text-primary');
+            b.classList.add('border-transparent', 'text-on-surface-variant');
+          });
+          btn.setAttribute('aria-selected', 'true');
+          btn.classList.remove('border-transparent', 'text-on-surface-variant');
+          btn.classList.add('border-primary', 'text-primary');
+
+          tabPanels.forEach(function (panel) {
+            if (panel.id === targetId) {
+              panel.classList.remove('hidden');
+            } else {
+              panel.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

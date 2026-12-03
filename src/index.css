@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1D4ED8;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #EFF6FF;
+  --color-on-primary-container: #1E3A8A;
+  --color-secondary: #0F172A;
+  --color-on-secondary: #FFFFFF;
+  --color-surface: #F8FAFC;
+  --color-on-surface: #0F172A;
+  --color-surface-container: #FFFFFF;
+  --color-on-surface-container: #0F172A;
+  --color-surface-container-low: #F1F5F9;
+  --color-on-surface-variant: #475569;
+  --color-muted: #64748B;
+  --color-outline: #E2E8F0;
+  --color-outline-strong: #CBD5E1;
+  --color-error: #DC2626;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FEF2F2;
+  --color-on-error-container: #991B1B;
+  --color-warning: #D97706;
+  --color-on-warning: #2F1500;
+  --color-warning-container: #FFFBEB;
+  --color-on-warning-container: #92400E;
+  --color-success: #16A34A;
+  --color-on-success: #002109;
+  --color-success-container: #F0FDF4;
+  --color-on-success-container: #166534;
+
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+}
